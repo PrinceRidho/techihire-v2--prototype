@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>TechiHire — Landing Page Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<script>
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "accentHue": 41,
+  "density": "compact",
+  "heroVariant": "editorial",
+  "showTicker": true,
+  "jobTab": "projects"
+}/*EDITMODE-END*/;
+</script>
+
+<style>
+  :root {
+    --orange: oklch(0.66 0.22 28);
+    --orange-2: oklch(0.60 0.22 28);
+    --orange-soft: oklch(0.94 0.04 28);
+    --orange-tint: oklch(0.97 0.02 28);
+    --ink: #0F0E0C;
+    --ink-2: #2A2824;
+    --ink-3: #5B574F;
+    --ink-4: #8E887D;
+    --paper: #FBF7F2;
+    --paper-2: #F3EDE4;
+    --line: #E6DFD3;
+    --line-2: #D9D1C2;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .serif { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .italic { font-style: italic; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .page { max-width: 1440px; margin: 0 auto; }
+  .frame { padding: 0 80px; }
+
+  /* ========== NAV ========== */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 80px;
+    background: rgba(251,247,242,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s ease, background .3s ease;
+  }
+  .nav.scrolled { border-color: var(--line); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-mark {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--ink);
+    display: grid; place-items: center; color: var(--orange);
+    font-family: 'Instrument Serif', serif; font-size: 18px; font-style: italic;
+  }
+  .nav-logo-text { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .nav-logo-text .dot { color: var(--orange); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--ink-2);
+    transition: background .15s, color .15s;
+  }
+  .nav-links a:hover { background: var(--paper-2); color: var(--ink); }
+  .nav-links a.has-arrow::after { content: " ↓"; opacity: .4; font-size: 11px; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-lang { font-size: 13px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .15s; }
+  .btn-ghost { padding: 9px 16px; color: var(--ink-2); }
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-primary {
+    padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--paper);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .btn-primary:hover { background: var(--ink-2); transform: translateY(-1px); }
+  .btn-orange {
+    padding: 12px 22px; border-radius: 999px; background: var(--orange); color: white;
+    font-weight: 600;
+  }
+  .btn-orange:hover { background: var(--orange-2); }
+  .btn-outline {
+    padding: 11px 20px; border-radius: 999px; background: transparent; color: var(--ink);
+    border: 1px solid var(--line-2);
+  }
+  .btn-outline:hover { background: var(--paper-2); border-color: var(--ink-3); }
+
+  /* ========== HERO ========== */
+  .hero { padding: 72px 80px 48px; position: relative; }
+  .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; margin-bottom: 56px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px 6px 6px; border-radius: 999px;
+    background: var(--white); border: 1px solid var(--line);
+    font-size: 12px; color: var(--ink-3);
+  }
+  .hero-eyebrow-badge {
+    background: var(--orange); color: white; font-size: 10px; font-weight: 600;
+    padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .hero-meta { text-align: right; font-size: 12px; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-meta .num { font-family: 'Instrument Serif', serif; font-size: 32px; color: var(--ink); display: block; letter-spacing: -0.02em; text-transform: none; }
+
+  .hero-headline {
+    font-family: 'Instrument Serif', serif;
+    font-size: 140px; line-height: 0.92; letter-spacing: -0.035em; font-weight: 400;
+    color: var(--ink); max-width: 1200px;
+  }
+  .hero-headline .accent { color: var(--orange); font-style: italic; }
+  .hero-headline .underline {
+    position: relative; display: inline-block;
+  }
+  .hero-headline .underline::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 12px; height: 6px;
+    background: var(--orange); border-radius: 2px; opacity: .25;
+  }
+  .hero-subline {
+    display: flex; gap: 80px; margin-top: 40px; align-items: flex-end;
+  }
+  .hero-lede {
+    font-size: 18px; color: var(--ink-2); max-width: 480px; line-height: 1.45;
+  }
+  .hero-lede strong { color: var(--ink); font-weight: 500; }
+  .hero-ctas { display: flex; gap: 10px; }
+
+  /* ========== TICKER ========== */
+  .ticker {
+    margin: 24px 0 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--paper-2);
+    overflow: hidden; position: relative;
+    padding: 14px 0;
+  }
+  .ticker::before, .ticker::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2; pointer-events: none;
+  }
+  .ticker::before { left: 0; background: linear-gradient(90deg, var(--paper-2), transparent); }
+  .ticker::after { right: 0; background: linear-gradient(-90deg, var(--paper-2), transparent); }
+  .ticker-track {
+    display: flex; gap: 48px;
+    white-space: nowrap;
+    animation: scroll 52s linear infinite;
+    width: max-content;
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--ink-3); letter-spacing: 0.02em;
+  }
+  .ticker-item .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+  .ticker-item strong { color: var(--ink); font-weight: 500; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ========== SEARCH MODULE ========== */
+  .search-section { padding: 72px 80px 40px; }
+  .search-tabs { display: inline-flex; gap: 2px; padding: 4px; background: var(--paper-2); border-radius: 999px; margin-bottom: 20px; }
+  .search-tab {
+    padding: 9px 22px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-3);
+    display: inline-flex; align-items: center; gap: 8px; transition: all .2s;
+  }
+  .search-tab.active { background: var(--ink); color: var(--paper); }
+  .search-tab .count { font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: .6; }
+
+  .search-card {
+    background: var(--white); border-radius: 20px; border: 1px solid var(--line);
+    padding: 8px; display: flex; gap: 0; align-items: stretch;
+    box-shadow: 0 1px 2px rgba(15,14,12,0.04), 0 12px 32px -18px rgba(15,14,12,0.12);
+  }
+  .search-field {
+    flex: 1; padding: 14px 20px; display: flex; flex-direction: column; gap: 2px; position: relative;
+    cursor: pointer; border-radius: 14px; transition: background .15s;
+  }
+  .search-field:hover { background: var(--paper); }
+  .search-field + .search-field::before {
+    content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: var(--line);
+  }
+  .search-field-label {
+    font-size: 11px; font-weight: 600; color: var(--ink); letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .search-field-value {
+    font-size: 14px; color: var(--ink-3);
+  }
+  .search-field-value.filled { color: var(--ink); }
+  .search-field .caret { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); opacity: .4; }
+  .search-btn {
+    width: 56px; border-radius: 14px; background: var(--orange); color: white;
+    display: grid; place-items: center; transition: background .15s;
+  }
+  .search-btn:hover { background: var(--orange-2); }
+
+  .search-chips { display: flex; gap: 8px; margin-top: 14px; align-items: center; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; color: var(--ink-3);
+    background: var(--white); border: 1px solid var(--line);
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: all .15s;
+  }
+  .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip-label { font-size: 11px; color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+
+  /* ========== SECTION HEADERS ========== */
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; gap: 40px;
+  }
+  .section-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--orange);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .section-kicker::before { content: ""; width: 24px; height: 1px; background: var(--orange); }
+  .section-title {
+    font-family: 'Instrument Serif', serif; font-size: 64px; line-height: 1.02; letter-spacing: -0.025em; color: var(--ink);
+    max-width: 820px;
+  }
+  .section-title .italic { color: var(--orange); }
+  .section-aside { font-size: 14px; color: var(--ink-3); max-width: 320px; }
+
+  /* ========== PROJECTS GRID ========== */
+  .projects-section { padding: 80px 80px; }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .project-card {
+    background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; display: flex; flex-direction: column; gap: 16px;
+    transition: all .2s; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .project-card:hover { transform: translateY(-3px); border-color: var(--ink-4); box-shadow: 0 20px 40px -24px rgba(15,14,12,0.18); }
+  .project-card.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); grid-row: span 2; }
+  .project-card.featured .project-title { color: var(--paper); }
+  .project-card.featured .project-desc { color: rgba(251,247,242,0.7); }
+  .project-card.featured .project-meta-item { color: rgba(251,247,242,0.65); border-color: rgba(251,247,242,0.15); }
+  .project-card.featured .project-budget { color: var(--orange); }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; }
+  .project-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-4); display: flex; align-items: center; gap: 6px;
+  }
+  .project-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px color-mix(in oklch, var(--orange) 20%, transparent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+  .project-save {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--paper-2); color: var(--ink-3); transition: all .15s;
+  }
+  .project-card.featured .project-save { background: rgba(251,247,242,0.08); color: var(--paper); }
+  .project-save:hover { background: var(--orange); color: white; }
+  .project-title {
+    font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.05; letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .project-card.featured .project-title { font-size: 40px; }
+  .project-desc {
+    font-size: 13px; color: var(--ink-3); line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .project-card.featured .project-desc { -webkit-line-clamp: 6; font-size: 14px; }
+  .project-skills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .project-skill {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    background: var(--paper); border: 1px solid var(--line); color: var(--ink-2);
+  }
+  .project-card.featured .project-skill { background: rgba(251,247,242,0.08); border-color: rgba(251,247,242,0.15); color: var(--paper); }
+  .project-meta {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+    border-top: 1px solid var(--line); padding-top: 14px; margin-top: auto;
+  }
+  .project-card.featured .project-meta { border-top-color: rgba(251,247,242,0.15); }
+  .project-meta-item {
+    display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--ink-4);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .project-meta-item .val { font-size: 14px; color: var(--ink); text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .project-card.featured .project-meta-item .val { color: var(--paper); }
+  .project-budget { color: var(--ink); font-weight: 500; }
+  .project-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+  .project-client { display: flex; align-items: center; gap: 8px; }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--orange-2));
+    display: grid; place-items: center; color: white; font-size: 11px; font-weight: 600;
+    border: 2px solid var(--white);
+  }
+  .project-card.featured .avatar { border-color: var(--ink); }
+  .project-client-name { font-size: 12px; color: var(--ink-2); }
+  .project-card.featured .project-client-name { color: rgba(251,247,242,0.8); }
+  .verified { display: inline-flex; align-items: center; gap: 4px; color: var(--orange); font-size: 11px; font-weight: 500; }
+  .project-apply { font-size: 12px; color: var(--orange); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+
+  /* ========== CATEGORIES RAIL ========== */
+  .categories-section { padding: 80px 80px; background: var(--ink); color: var(--paper); border-radius: 32px; margin: 0 40px; }
+  .categories-section .section-title { color: var(--paper); }
+  .categories-section .section-aside { color: rgba(251,247,242,0.6); }
+  .categories-section .section-kicker { color: var(--orange); }
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .cat-card {
+    aspect-ratio: 1 / 1;
+    padding: 20px; border-radius: 18px; background: rgba(251,247,242,0.04);
+    border: 1px solid rgba(251,247,242,0.08);
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden; cursor: pointer; transition: all .25s;
+  }
+  .cat-card:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-4px); }
+  .cat-card:hover .cat-arrow { color: white; transform: translate(4px, -4px); }
+  .cat-card:hover .cat-count { color: rgba(255,255,255,0.7); }
+  .cat-top { display: flex; align-items: flex-start; justify-content: space-between; }
+  .cat-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(251,247,242,0.4); }
+  .cat-arrow { color: var(--paper); transition: all .25s; }
+  .cat-bottom { display: flex; flex-direction: column; gap: 4px; }
+  .cat-name { font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1; letter-spacing: -0.015em; }
+  .cat-count { font-size: 12px; color: rgba(251,247,242,0.5); }
+
+  /* ========== STATS ========== */
+  .stats-section { padding: 120px 80px 80px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stat {
+    padding: 32px 0; border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .stat-num {
+    font-family: 'Instrument Serif', serif; font-size: 88px; line-height: 0.9; color: var(--ink);
+    letter-spacing: -0.03em; margin-bottom: 12px; display: flex; align-items: baseline; gap: 4px;
+  }
+  .stat-num .plus { color: var(--orange); font-size: 56px; }
+  .stat-label { font-size: 13px; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
+  .stat-sub { font-size: 12px; color: var(--ink-4); margin-top: 4px; }
+  .stat:first-child::before {
+    content: ""; position: absolute; top: -1px; left: 0; width: 60px; height: 3px; background: var(--orange);
+  }
+
+  /* ========== JOBS SECTION ========== */
+  .jobs-section { padding: 80px 80px; }
+  .jobs-filters { display: flex; gap: 8px; margin-bottom: 32px; overflow-x: auto; padding-bottom: 4px; }
+  .job-filter {
+    padding: 10px 18px; border-radius: 999px; background: var(--white); border: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-2); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px; transition: all .15s;
+  }
+  .job-filter:hover { border-color: var(--ink-3); }
+  .job-filter.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .job-filter .count {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: .6;
+    background: var(--paper-2); color: var(--ink-3); padding: 2px 6px; border-radius: 999px;
+  }
+  .job-filter.active .count { background: rgba(251,247,242,0.1); color: rgba(251,247,242,0.7); }
+
+  .jobs-list { display: flex; flex-direction: column; }
+  .job-row {
+    display: grid; grid-template-columns: 320px 1fr 180px 160px 140px 40px;
+    align-items: center; gap: 32px; padding: 24px 16px;
+    border-top: 1px solid var(--line); cursor: pointer; transition: background .15s;
+  }
+  .job-row:hover { background: var(--white); }
+  .job-row:last-child { border-bottom: 1px solid var(--line); }
+  .job-company { display: flex; align-items: center; gap: 14px; }
+  .job-logo {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--paper-2);
+    display: grid; place-items: center; font-family: 'Instrument Serif', serif; font-size: 22px;
+    color: var(--ink); flex-shrink: 0;
+  }
+  .job-logo.blue { background: #E8EEF8; color: #2F58A3; }
+  .job-logo.purple { background: #EEE8F8; color: #6B3FA3; }
+  .job-logo.green { background: #E2F2E7; color: #1F7A3A; }
+  .job-logo.orange { background: var(--orange-soft); color: var(--orange); }
+  .job-logo.red { background: #F8E8E8; color: #A32F2F; }
+  .job-logo.yellow { background: #F6EFD8; color: #8A6D1E; }
+  .job-company-info .name { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .job-company-info .meta { font-size: 12px; color: var(--ink-4); margin-top: 2px; }
+  .job-title { font-size: 16px; color: var(--ink); font-weight: 500; }
+  .job-title-sub { font-size: 12px; color: var(--ink-3); margin-top: 3px; display: flex; gap: 10px; }
+  .job-tag {
+    font-size: 11px; padding: 4px 9px; border-radius: 6px; background: var(--paper-2); color: var(--ink-2);
+  }
+  .job-tag.orange { background: var(--orange-soft); color: var(--orange); }
+  .job-salary { font-family: 'Instrument Serif', serif; font-size: 20px; color: var(--ink); letter-spacing: -0.01em; }
+  .job-salary-unit { font-size: 12px; color: var(--ink-4); font-family: 'Inter', sans-serif; }
+  .job-location { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+  .job-apply { font-size: 12px; color: var(--orange); font-weight: 500; text-align: right; }
+  .job-arrow { color: var(--ink-4); transition: transform .2s; }
+  .job-row:hover .job-arrow { transform: translateX(4px); color: var(--orange); }
+
+  .jobs-more {
+    text-align: center; margin-top: 32px;
+  }
+
+  /* ========== TESTIMONIAL ========== */
+  .testimonial-section { padding: 100px 80px; }
+  .testimonial {
+    background: var(--orange); color: white; border-radius: 24px; padding: 80px; position: relative; overflow: hidden;
+  }
+  .testimonial::before {
+    content: "\"";
+    position: absolute; top: -40px; left: 40px;
+    font-family: 'Instrument Serif', serif; font-size: 320px; line-height: 1; color: rgba(255,255,255,0.15);
+  }
+  .testimonial-quote {
+    font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 1.15; letter-spacing: -0.015em;
+    max-width: 900px; margin-bottom: 40px; position: relative; z-index: 1;
+  }
+  .testimonial-quote .italic { font-style: italic; }
+  .testimonial-foot {
+    display: flex; align-items: center; gap: 20px; position: relative; z-index: 1;
+  }
+  .testimonial-avatar {
+    width: 56px; height: 56px; border-radius: 50%; background: white; color: var(--orange);
+    display: grid; place-items: center; font-family: 'Instrument Serif', serif; font-size: 22px;
+  }
+  .testimonial-name { font-size: 16px; font-weight: 500; }
+  .testimonial-role { font-size: 13px; opacity: .75; margin-top: 2px; }
+  .testimonial-nav { margin-left: auto; display: flex; gap: 8px; }
+  .testimonial-nav button {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); color: white;
+    display: grid; place-items: center; transition: background .15s;
+  }
+  .testimonial-nav button:hover { background: rgba(255,255,255,0.25); }
+
+  /* ========== CTA ========== */
+  .cta-section { padding: 120px 80px 80px; }
+  .cta-inner {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center;
+  }
+  .cta-title {
+    font-family: 'Instrument Serif', serif; font-size: 96px; line-height: 0.95; letter-spacing: -0.03em;
+  }
+  .cta-title .italic { color: var(--orange); }
+  .cta-body { font-size: 16px; color: var(--ink-3); line-height: 1.55; margin-bottom: 28px; max-width: 440px; }
+  .cta-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+  .cta-list li { display: flex; gap: 12px; font-size: 14px; color: var(--ink-2); }
+  .cta-check {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--orange); color: white;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .cta-actions { display: flex; gap: 10px; }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    background: var(--ink); color: var(--paper); padding: 80px 80px 40px;
+    border-radius: 32px 32px 0 0; margin-top: 40px;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 60px; border-bottom: 1px solid rgba(251,247,242,0.1); }
+  .footer-brand { max-width: 320px; }
+  .footer-logo { font-family: 'Instrument Serif', serif; font-size: 44px; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .footer-logo .dot { color: var(--orange); }
+  .footer-tagline { font-size: 14px; color: rgba(251,247,242,0.6); line-height: 1.55; margin-bottom: 24px; }
+  .footer-newsletter {
+    display: flex; gap: 0; background: rgba(251,247,242,0.05); border: 1px solid rgba(251,247,242,0.1); border-radius: 999px; padding: 4px;
+  }
+  .footer-newsletter input {
+    flex: 1; background: transparent; border: none; color: var(--paper); padding: 8px 16px; font-size: 13px; font-family: inherit; outline: none;
+  }
+  .footer-newsletter input::placeholder { color: rgba(251,247,242,0.4); }
+  .footer-newsletter button {
+    background: var(--orange); color: white; padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  }
+  .footer-col h4 {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(251,247,242,0.5); margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { font-size: 14px; color: rgba(251,247,242,0.8); transition: color .15s; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between; padding-top: 28px;
+    font-size: 12px; color: rgba(251,247,242,0.5);
+  }
+  .footer-socials { display: flex; gap: 10px; }
+  .footer-socials a {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(251,247,242,0.05); display: grid; place-items: center;
+    transition: background .15s;
+  }
+  .footer-socials a:hover { background: var(--orange); }
+
+  /* ========== TWEAKS PANEL ========== */
+  .tweaks-panel {
+    position: fixed; right: 24px; bottom: 24px; width: 280px; z-index: 100;
+    background: var(--ink); color: var(--paper); border-radius: 16px; padding: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3); display: none;
+  }
+  .tweaks-panel.open { display: block; }
+  .tweaks-title { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(251,247,242,0.5); margin-bottom: 16px; }
+  .tweaks-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .tweaks-label { font-size: 12px; color: rgba(251,247,242,0.8); display: flex; justify-content: space-between; }
+  .tweaks-label span { color: var(--orange); font-family: 'JetBrains Mono', monospace; }
+  .tweaks-slider { width: 100%; }
+  .tweaks-seg { display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgba(251,247,242,0.08); }
+  .tweaks-seg button { flex: 1; padding: 6px; border-radius: 999px; font-size: 11px; color: rgba(251,247,242,0.7); }
+  .tweaks-seg button.active { background: var(--orange); color: white; }
+  .tweaks-check { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+
+  /* Density */
+  body.density-compact .projects-section,
+  body.density-compact .jobs-section { padding-top: 48px; padding-bottom: 48px; }
+  body.density-compact .project-card { padding: 18px; gap: 12px; }
+  body.density-compact .job-row { padding: 16px 12px; }
+
+  /* Hero variants */
+  body.hero-bold .hero-headline { font-size: 180px; }
+  body.hero-minimal .hero-headline { font-size: 96px; }
+</style>
+</head>
+<body data-screen-label="01 Landing Page Redesign">
+
+<div class="page">
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-mark">t</div>
+      <div class="nav-logo-text">techihire<span class="dot">.</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="has-arrow">Find Projects</a>
+      <a href="#" class="has-arrow">Find Talent</a>
+      <a href="#" class="has-arrow">Permanent Jobs</a>
+      <a href="#">Companies</a>
+      <a href="#">How it works</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-ghost">Sign in</button>
+      <button class="btn btn-primary">Get started
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-badge">New</span>
+        <span>Spring '26 — 4,218 roles opened this week</span>
+      </div>
+      <div class="hero-meta">
+        Est. 2022 — trusted by<span class="num">3,400+</span>
+      </div>
+    </div>
+
+    <h1 class="hero-headline">
+      Find the <span class="accent">right tech</span> team<br>
+      <span class="underline">for the right</span> <span class="accent">moment.</span>
+    </h1>
+
+    <div class="hero-subline">
+      <p class="hero-lede">
+        TechiHire connects product teams with <strong>verified engineers, designers and product minds</strong> — for permanent seats, focused sprints, or anything in between.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn btn-orange">Start for free
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn btn-outline">Join as a client</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" id="ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- SEARCH -->
+  <section class="search-section">
+    <div class="search-tabs" id="searchTabs">
+      <button class="search-tab active" data-tab="projects">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 4V2.5C6 2.22386 6.22386 2 6.5 2H9.5C9.77614 2 10 2.22386 10 2.5V4" stroke="currentColor" stroke-width="1.5"/></svg>
+        Projects <span class="count">2,418</span>
+      </button>
+      <button class="search-tab" data-tab="permanent">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 5V11L8 14L2 11V5L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        Permanent Jobs <span class="count">1,204</span>
+      </button>
+      <button class="search-tab" data-tab="talent">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 14C2.5 11 5 9.5 8 9.5C11 9.5 13.5 11 13.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Browse Talent <span class="count">8,902</span>
+      </button>
+    </div>
+
+    <div class="search-card">
+      <div class="search-field">
+        <div class="search-field-label">What</div>
+        <div class="search-field-value filled" id="whatValue">Senior Frontend Engineer</div>
+      </div>
+      <div class="search-field">
+        <div class="search-field-label">Where</div>
+        <div class="search-field-value filled">Remote — Global</div>
+        <svg class="caret" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="search-field">
+        <div class="search-field-label">Experience</div>
+        <div class="search-field-value">Any level</div>
+        <svg class="caret" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="search-field">
+        <div class="search-field-label">Rate</div>
+        <div class="search-field-value">$50–120 / hr</div>
+        <svg class="caret" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <button class="search-btn">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="search-chips">
+      <span class="chip-label">Popular</span>
+      <button class="chip active">React</button>
+      <button class="chip">Figma</button>
+      <button class="chip">Node.js</button>
+      <button class="chip">Product Manager</button>
+      <button class="chip">iOS</button>
+      <button class="chip">ML Engineer</button>
+      <button class="chip">Solidity</button>
+      <button class="chip">+ 24 more</button>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section class="projects-section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Live — 24 opened today</div>
+        <h2 class="section-title">Projects worth<br><span class="italic serif">reading about.</span></h2>
+      </div>
+      <div class="section-aside">
+        Handpicked briefs from vetted clients, scoped and paid. Apply with a single tap; respond within 48h.
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+
+    <div style="text-align:center; margin-top: 32px;">
+      <button class="btn btn-orange">See all 2,418 projects
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Explore by craft</div>
+        <h2 class="section-title">Twelve ways to<br>work in tech.</h2>
+      </div>
+      <div class="section-aside">
+        From kernel-deep systems work to pixel-level craft. Pick a lane, or browse all.
+      </div>
+    </div>
+
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="section-head" style="margin-bottom: 48px;">
+      <div>
+        <div class="section-kicker">The receipts</div>
+        <h2 class="section-title">A platform that<br><span class="italic serif">actually ships.</span></h2>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">100<span class="plus">+</span></div>
+        <div class="stat-label">Active permanent roles</div>
+        <div class="stat-sub">Across 38 countries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2.4k</div>
+        <div class="stat-label">Open projects</div>
+        <div class="stat-sub">Avg response 6h 12m</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">200<span class="plus">+</span></div>
+        <div class="stat-label">Completed last quarter</div>
+        <div class="stat-sub">98% on-time delivery</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">9.8k</div>
+        <div class="stat-label">Verified talent</div>
+        <div class="stat-sub">Top 3% acceptance</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section class="jobs-section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Permanent positions</div>
+        <h2 class="section-title">Full-time seats at<br>great <span class="italic serif">teams.</span></h2>
+      </div>
+      <div class="section-aside">
+        Remote-friendly, benefits clearly listed, recruiters responding in under 48 hours.
+      </div>
+    </div>
+
+    <div class="jobs-filters" id="jobsFilters">
+      <button class="job-filter active" data-filter="all">All roles <span class="count">128</span></button>
+      <button class="job-filter" data-filter="frontend">Front-end <span class="count">34</span></button>
+      <button class="job-filter" data-filter="backend">Back-end <span class="count">28</span></button>
+      <button class="job-filter" data-filter="design">Design <span class="count">22</span></button>
+      <button class="job-filter" data-filter="mobile">Mobile <span class="count">11</span></button>
+      <button class="job-filter" data-filter="pm">Product <span class="count">14</span></button>
+      <button class="job-filter" data-filter="ml">Machine Learning <span class="count">9</span></button>
+      <button class="job-filter" data-filter="qa">Quality Assurance <span class="count">10</span></button>
+    </div>
+
+    <div class="jobs-list" id="jobsList"></div>
+
+    <div class="jobs-more">
+      <button class="btn btn-outline">Load 120 more roles</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-section">
+    <div class="testimonial">
+      <p class="testimonial-quote" id="testimonialQuote">
+        TechiHire flipped how we staff. We replaced a three-month recruiter search with a <span class="italic">two-week pilot</span> — same candidate, better fit, and a working prototype to show for it.
+      </p>
+      <div class="testimonial-foot">
+        <div class="testimonial-avatar" id="testimonialAvatar">S</div>
+        <div>
+          <div class="testimonial-name" id="testimonialName">Sarah Moreau</div>
+          <div class="testimonial-role" id="testimonialRole">Head of Engineering · Parallel Labs</div>
+        </div>
+        <div class="testimonial-nav">
+          <button id="tPrev"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button id="tNext"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M8 4L14 10L8 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div>
+        <div class="section-kicker">Hire smarter</div>
+        <h2 class="cta-title">Your next hire<br>is already <span class="italic serif">here.</span></h2>
+      </div>
+      <div>
+        <p class="cta-body">
+          Post a role, or a one-week brief. Our vetted talent network responds in hours, not weeks — with a shortlist shaped by your stack and your team.
+        </p>
+        <ul class="cta-list">
+          <li><div class="cta-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Curated shortlist within 48 hours</li>
+          <li><div class="cta-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Work trial before you commit — zero fee if it's not right</li>
+          <li><div class="cta-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Flat pricing — no hidden recruiter commissions</li>
+        </ul>
+        <div class="cta-actions">
+          <button class="btn btn-orange">Post a role
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn btn-outline">Talk to us</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">techihire<span class="dot">.</span></div>
+        <p class="footer-tagline">Where product teams and tech talent meet. Based remote, shipping everywhere.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="you@work.com">
+          <button>Subscribe</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Talent</h4>
+        <ul>
+          <li><a href="#">Find projects</a></li>
+          <li><a href="#">Permanent jobs</a></li>
+          <li><a href="#">Build profile</a></li>
+          <li><a href="#">Payouts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Clients</h4>
+        <ul>
+          <li><a href="#">Post a brief</a></li>
+          <li><a href="#">How it works</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Trust &amp; safety</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 TechiHire — All rights reserved</div>
+      <div style="display:flex; gap:24px; align-items:center;">
+        <a href="#" style="color:rgba(251,247,242,0.5); font-size:12px;">Privacy</a>
+        <a href="#" style="color:rgba(251,247,242,0.5); font-size:12px;">Terms</a>
+        <div class="footer-socials">
+          <a href="#" aria-label="Twitter"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M12.6 2h2.05l-4.47 5.1L15.5 14h-4.13l-3.23-4.22L4.45 14H2.4l4.78-5.46L2 2h4.23l2.92 3.86L12.6 2zm-.72 10.77h1.13L5.17 3.15H3.95l7.93 9.62z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="2.5"/><circle cx="11.5" cy="4.5" r=".5" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M13 1H3a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2zM5 12H3V6h2v6zM4 5a1 1 0 110-2 1 1 0 010 2zm9 7h-2V8.5c0-.83-.67-1.5-1.5-1.5S8 7.67 8 8.5V12H6V6h2v1.1c.4-.7 1.2-1.1 2-1.1 1.66 0 3 1.34 3 3V12z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- TWEAKS PANEL -->
+<div class="tweaks-panel" id="tweaksPanel">
+  <div class="tweaks-title">Tweaks</div>
+
+  <div class="tweaks-row">
+    <label class="tweaks-label">Accent hue <span id="hueVal">18°</span></label>
+    <input type="range" class="tweaks-slider" id="hueSlider" min="0" max="360" step="1" value="18">
+  </div>
+
+  <div class="tweaks-row">
+    <label class="tweaks-label">Density</label>
+    <div class="tweaks-seg" id="densitySeg">
+      <button data-v="comfortable" class="active">Comfortable</button>
+      <button data-v="compact">Compact</button>
+    </div>
+  </div>
+
+  <div class="tweaks-row">
+    <label class="tweaks-label">Hero size</label>
+    <div class="tweaks-seg" id="heroSeg">
+      <button data-v="minimal">Minimal</button>
+      <button data-v="editorial" class="active">Editorial</button>
+      <button data-v="bold">Bold</button>
+    </div>
+  </div>
+
+  <div class="tweaks-row">
+    <label class="tweaks-check">
+      <input type="checkbox" id="tickerCheck" checked> Show marquee ticker
+    </label>
+  </div>
+</div>
+
+<script>
+  // =========== DATA ===========
+  const PROJECTS = [
+    {
+      title: "Senior Figma designer for a 3-page website refresh",
+      desc: "We need a seasoned product designer to take a small SaaS marketing site from concept to pixel-perfect Figma. Thoughtful type, custom illustration system, and a component library we can hand off to engineering. Must have 5+ years shipping B2B software.",
+      skills: ["Figma", "Web design", "Branding", "Prototyping"],
+      rate: "$50–85/hr",
+      duration: "3 months",
+      posted: "2h ago",
+      tag: "Trending",
+      client: "M",
+      clientName: "Megafonds Studio",
+      verified: true,
+      featured: true,
+    },
+    {
+      title: "Full-stack TypeScript + React developer",
+      desc: "Building v1 of an AI-assisted research tool. Node, Postgres, React. Equity possible.",
+      skills: ["React", "Node.js", "TypeScript", "tRPC"],
+      rate: "$80–120/hr",
+      duration: "4 months",
+      posted: "5h ago",
+      tag: "Top",
+      client: "P",
+      clientName: "Parallel Labs",
+      verified: true,
+    },
+    {
+      title: "Senior project manager, marketing ops",
+      desc: "Lead a cross-functional campaign team for Q2 product launches across EMEA.",
+      skills: ["PM", "Agile", "Marketing"],
+      rate: "$65–90/hr",
+      duration: "6 months",
+      posted: "1d ago",
+      tag: "Remote",
+      client: "B",
+      clientName: "Broadview Co.",
+    },
+    {
+      title: "iOS engineer — Swift / SwiftUI",
+      desc: "Ship a premium subscription flow and widget experience. Published App Store apps required.",
+      skills: ["Swift", "SwiftUI", "StoreKit"],
+      rate: "$70–110/hr",
+      duration: "2 months",
+      posted: "3h ago",
+      tag: "Urgent",
+      client: "V",
+      clientName: "Velvet Health",
+      verified: true,
+    },
+    {
+      title: "Brand identity for a climate-tech startup",
+      desc: "Wordmark, type system, and a motion-ready brand guide. Series A, real craft brief.",
+      skills: ["Branding", "Identity", "Motion"],
+      rate: "$8k–14k fixed",
+      duration: "8 weeks",
+      posted: "6h ago",
+      tag: "Fixed",
+      client: "K",
+      clientName: "Kite Climate",
+    },
+  ];
+
+  const CATEGORIES = [
+    { name: "Frontend", count: "248 roles" },
+    { name: "Backend", count: "186 roles" },
+    { name: "Design", count: "142 roles" },
+    { name: "Mobile", count: "94 roles" },
+    { name: "Product", count: "78 roles" },
+    { name: "ML & AI", count: "64 roles" },
+    { name: "DevOps", count: "52 roles" },
+    { name: "Security", count: "38 roles" },
+  ];
+
+  const JOBS = [
+    { logo: "L", logoClass: "blue", name: "Linear", meta: "San Francisco · Series B", title: "Senior Product Designer", tags: ["Full-time", "Remote"], salary: "$180k", unit: "/yr", location: "Remote · US", apply: "Apply in 2 min", cat: "design" },
+    { logo: "V", logoClass: "purple", name: "Vercel", meta: "NYC · Series D", title: "Staff Frontend Engineer", tags: ["Full-time"], salary: "$220k", unit: "/yr", location: "Remote · Global", apply: "Apply in 2 min", cat: "frontend", featured: true },
+    { logo: "R", logoClass: "orange", name: "Raycast", meta: "London · Seed", title: "Mobile Engineer — iOS", tags: ["Full-time", "Hybrid"], salary: "£95k", unit: "/yr", location: "London, UK", apply: "Apply in 2 min", cat: "mobile" },
+    { logo: "N", logoClass: "green", name: "Notion", meta: "SF · Public", title: "Backend Engineer, Infra", tags: ["Full-time", "Remote"], salary: "$195k", unit: "/yr", location: "Americas", apply: "Apply in 2 min", cat: "backend" },
+    { logo: "A", logoClass: "red", name: "Arc", meta: "NYC · Series A", title: "Principal Product Manager", tags: ["Full-time"], salary: "$210k", unit: "/yr", location: "Brooklyn, NY", apply: "Apply in 2 min", cat: "pm" },
+    { logo: "R", logoClass: "yellow", name: "Runway", meta: "NYC · Series D", title: "ML Research Engineer", tags: ["Full-time", "Remote"], salary: "$240k", unit: "/yr", location: "Remote · US", apply: "Apply in 2 min", cat: "ml" },
+    { logo: "F", logoClass: "blue", name: "Figma", meta: "SF · Public", title: "Senior QA Engineer", tags: ["Full-time"], salary: "$170k", unit: "/yr", location: "SF · Hybrid", apply: "Apply in 2 min", cat: "qa" },
+  ];
+
+  const TESTIMONIALS = [
+    { quote: "TechiHire flipped how we staff. We replaced a three-month recruiter search with a <span class='italic'>two-week pilot</span> — same candidate, better fit, and a working prototype to show for it.", avatar: "S", name: "Sarah Moreau", role: "Head of Engineering · Parallel Labs" },
+    { quote: "I landed three long-term clients in my first month. The brief quality is <span class='italic'>miles ahead</span> of anywhere else — real scope, real budgets, real humans on the other end.", avatar: "J", name: "Jonas Wirth", role: "Staff Frontend Engineer · Freelance" },
+    { quote: "The vetting is the product. Every shortlist we've received has been under five people, and <span class='italic'>at least three of them</span> could have done the job well. That's the whole game.", avatar: "A", name: "Aarti Desai", role: "COO · Broadview Co." },
+  ];
+
+  const TICKER_ITEMS = [
+    { text: "Linear hiring 4 roles", strong: "Linear" },
+    { text: "Vercel just raised Series D", strong: "Vercel" },
+    { text: "12 new projects in Design", strong: "12" },
+    { text: "Remote-first · 94% of roles", strong: "94%" },
+    { text: "Notion — Backend Engineer", strong: "Notion" },
+    { text: "Avg response time 6h 12m", strong: "6h" },
+    { text: "Raycast hiring iOS eng.", strong: "Raycast" },
+    { text: "200+ projects shipped Q1", strong: "200+" },
+    { text: "Arc — Principal PM, $210k", strong: "Arc" },
+    { text: "9,800 verified talents", strong: "9,800" },
+  ];
+
+  // =========== RENDER ===========
+  // Ticker
+  function renderTicker() {
+    const track = document.getElementById("tickerTrack");
+    const items = [...TICKER_ITEMS, ...TICKER_ITEMS].map(i =>
+      `<div class="ticker-item"><span class="dot"></span><strong>${i.strong}</strong> · ${i.text}</div>`
+    ).join("");
+    track.innerHTML = items;
+  }
+  renderTicker();
+
+  // Projects
+  function renderProjects() {
+    const grid = document.getElementById("projectsGrid");
+    grid.innerHTML = PROJECTS.map(p => `
+      <div class="project-card ${p.featured ? "featured" : ""}">
+        <div class="project-header">
+          <div class="project-tag"><span class="dot"></span>${p.tag}</div>
+          <button class="project-save" aria-label="Save">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 2h8v12l-4-3-4 3V2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <h3 class="project-title">${p.title}</h3>
+        <p class="project-desc">${p.desc}</p>
+        <div class="project-skills">${p.skills.map(s => `<span class="project-skill">${s}</span>`).join("")}</div>
+        <div class="project-meta">
+          <div class="project-meta-item">Rate<span class="val project-budget">${p.rate}</span></div>
+          <div class="project-meta-item">Duration<span class="val">${p.duration}</span></div>
+          <div class="project-meta-item">Posted<span class="val">${p.posted}</span></div>
+        </div>
+        <div class="project-footer">
+          <div class="project-client">
+            <div class="avatar">${p.client}</div>
+            <div>
+              <div class="project-client-name">${p.clientName}</div>
+              ${p.verified ? `<div class="verified"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0l1.5 1.2L9.4 1l.4 1.9 1.8.6-.6 1.9.6 1.9-1.8.6-.4 1.9-1.9-.2L6 10 4.5 8.8 2.6 9l-.4-1.9-1.8-.6.6-1.9-.6-1.9 1.8-.6.4-1.9 1.9.2L6 0z"/></svg>Verified client</div>` : ""}
+            </div>
+          </div>
+          <div class="project-apply">Apply →</div>
+        </div>
+      </div>
+    `).join("");
+  }
+  renderProjects();
+
+  // Categories
+  function renderCategories() {
+    const grid = document.getElementById("catGrid");
+    grid.innerHTML = CATEGORIES.map((c, i) => `
+      <div class="cat-card">
+        <div class="cat-top">
+          <div class="cat-num">${String(i+1).padStart(2,"0")}</div>
+          <svg class="cat-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cat-bottom">
+          <div class="cat-name">${c.name}</div>
+          <div class="cat-count">${c.count}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+  renderCategories();
+
+  // Jobs
+  let currentFilter = "all";
+  function renderJobs() {
+    const list = document.getElementById("jobsList");
+    const filtered = currentFilter === "all" ? JOBS : JOBS.filter(j => j.cat === currentFilter);
+    list.innerHTML = filtered.map(j => `
+      <div class="job-row">
+        <div class="job-company">
+          <div class="job-logo ${j.logoClass}">${j.logo}</div>
+          <div class="job-company-info">
+            <div class="name">${j.name}</div>
+            <div class="meta">${j.meta}</div>
+          </div>
+        </div>
+        <div>
+          <div class="job-title">${j.title}</div>
+          <div class="job-title-sub">${j.tags.map((t, i) => `<span class="job-tag ${i===0 ? "orange" : ""}">${t}</span>`).join("")}</div>
+        </div>
+        <div class="job-salary">${j.salary}<span class="job-salary-unit">${j.unit}</span></div>
+        <div class="job-location">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 15s5-4.5 5-9A5 5 0 003 6c0 4.5 5 9 5 9z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.8" stroke="currentColor" stroke-width="1.3"/></svg>
+          ${j.location}
+        </div>
+        <div class="job-apply">${j.apply}</div>
+        <svg class="job-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 4L12 10L6 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    `).join("") || `<div style="padding:48px 16px; color:var(--ink-4); text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">No roles in this category — try another.</div>`;
+  }
+  renderJobs();
+
+  // =========== INTERACTIONS ===========
+  // Search tabs
+  document.querySelectorAll("#searchTabs .search-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("#searchTabs .search-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+    });
+  });
+
+  // Search chips
+  document.querySelectorAll(".search-chips .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      chip.classList.toggle("active");
+    });
+  });
+
+  // Job filters
+  document.querySelectorAll("#jobsFilters .job-filter").forEach(f => {
+    f.addEventListener("click", () => {
+      document.querySelectorAll("#jobsFilters .job-filter").forEach(x => x.classList.remove("active"));
+      f.classList.add("active");
+      currentFilter = f.dataset.filter;
+      renderJobs();
+    });
+  });
+
+  // Testimonial cycler
+  let tIdx = 0;
+  function showTestimonial(i) {
+    tIdx = (i + TESTIMONIALS.length) % TESTIMONIALS.length;
+    const t = TESTIMONIALS[tIdx];
+    document.getElementById("testimonialQuote").innerHTML = t.quote;
+    document.getElementById("testimonialAvatar").textContent = t.avatar;
+    document.getElementById("testimonialName").textContent = t.name;
+    document.getElementById("testimonialRole").textContent = t.role;
+  }
+  document.getElementById("tPrev").addEventListener("click", () => showTestimonial(tIdx - 1));
+  document.getElementById("tNext").addEventListener("click", () => showTestimonial(tIdx + 1));
+
+  // Sticky nav shadow
+  window.addEventListener("scroll", () => {
+    document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 20);
+  });
+
+  // =========== TWEAKS ===========
+  function applyTweaks(t) {
+    document.documentElement.style.setProperty("--orange", `oklch(0.66 0.22 ${t.accentHue})`);
+    document.documentElement.style.setProperty("--orange-2", `oklch(0.60 0.22 ${t.accentHue})`);
+    document.documentElement.style.setProperty("--orange-soft", `oklch(0.94 0.04 ${t.accentHue})`);
+    document.documentElement.style.setProperty("--orange-tint", `oklch(0.97 0.02 ${t.accentHue})`);
+    document.body.classList.toggle("density-compact", t.density === "compact");
+    document.body.classList.remove("hero-minimal", "hero-editorial", "hero-bold");
+    document.body.classList.add(`hero-${t.heroVariant}`);
+    document.getElementById("ticker").style.display = t.showTicker ? "" : "none";
+    document.getElementById("hueVal").textContent = t.accentHue + "°";
+    document.getElementById("hueSlider").value = t.accentHue;
+    document.querySelectorAll("#densitySeg button").forEach(b => b.classList.toggle("active", b.dataset.v === t.density));
+    document.querySelectorAll("#heroSeg button").forEach(b => b.classList.toggle("active", b.dataset.v === t.heroVariant));
+    document.getElementById("tickerCheck").checked = t.showTicker;
+  }
+  applyTweaks(TWEAKS);
+
+  function postEdit(edits) {
+    Object.assign(TWEAKS, edits);
+    applyTweaks(TWEAKS);
+    window.parent.postMessage({ type: "__edit_mode_set_keys", edits }, "*");
+  }
+
+  document.getElementById("hueSlider").addEventListener("input", e => {
+    postEdit({ accentHue: parseInt(e.target.value, 10) });
+  });
+  document.querySelectorAll("#densitySeg button").forEach(b => b.addEventListener("click", () => postEdit({ density: b.dataset.v })));
+  document.querySelectorAll("#heroSeg button").forEach(b => b.addEventListener("click", () => postEdit({ heroVariant: b.dataset.v })));
+  document.getElementById("tickerCheck").addEventListener("change", e => postEdit({ showTicker: e.target.checked }));
+
+  // Edit mode protocol
+  window.addEventListener("message", e => {
+    if (e.data?.type === "__activate_edit_mode") document.getElementById("tweaksPanel").classList.add("open");
+    if (e.data?.type === "__deactivate_edit_mode") document.getElementById("tweaksPanel").classList.remove("open");
+  });
+  window.parent.postMessage({ type: "__edit_mode_available" }, "*");
+</script>
+</body>
+</html>
